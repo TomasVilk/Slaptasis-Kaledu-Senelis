@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Šeimos Slaptasis Kalėdų Senelis 2026</title>
+  <style>
+    :root {
+      --bg-gradient: linear-gradient(145deg, #102a22 0%, #193d33 50%, #0d221c 100%);
+      --card-bg: #fffdf9;
+      --primary-red: #b8292f;
+      --primary-red-hover: #961e23;
+      --forest-green: #1b4332;
+      --gold: #d4a338;
+      --gold-soft: #fdf6e7;
+      --text-main: #222624;
+      --text-muted: #5c6661;
+      --border-light: #e5dfd3;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg-gradient);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    .snowflakes {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .snowflake {
+      position: absolute;
+      top: -10%;
+      color: rgba(255, 255, 255, 0.16);
+      font-size: 1.2rem;
+      animation: fall linear infinite;
+      user-select: none;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(-10vh) rotate(0deg); }
+      100% { transform: translateY(110vh) rotate(360deg); }
+    }
+
+    .card {
+      position: relative;
+      z-index: 1;
+      background: var(--card-bg);
+      width: 100%;
+      max-width: 440px;
+      border-radius: 22px;
+      padding: 32px 26px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(212, 163, 56, 0.3);
+      text-align: center;
+      transition: transform 0.25s ease;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--gold-soft);
+      color: #8c6411;
+      border: 1px solid rgba(212, 163, 56, 0.45);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: 1.65rem;
+      color: var(--forest-green);
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+      margin-bottom: 20px;
+    }
+
+    .step {
+      display: none;
+      animation: fadeIn 0.28s ease forwards;
+    }
+
+    .step.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    label {
+      display: block;
+      text-align: left;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--forest-green);
+      margin-bottom: 8px;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 14px 16px;
+      font-size: 1rem;
+      border: 2px solid var(--border-light);
+      border-radius: 12px;
+      background: #ffffff;
+      color: var(--text-main);
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input[type="text"]:focus {
+      border-color: var(--forest-green);
+      box-shadow: 0 0 0 3px rgba(27, 67, 50, 0.12);
+    }
+
+    .error-msg {
+      color: var(--primary-red);
+      font-size: 0.85rem;
+      text-align: left;
+      margin-top: 8px;
+      min-height: 20px;
+      font-weight: 500;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 14px 18px;
+      font-size: 1rem;
+      font-weight: 700;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+      margin-top: 10px;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--primary-red);
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(184, 41, 47, 0.25);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-red-hover);
+    }
+
+    .btn-secondary {
+      background: #eef2ef;
+      color: var(--forest-green);
+      margin-top: 10px;
+    }
+
+    .btn-secondary:hover {
+      background: #e1e8e3;
+    }
+
+    .confirm-box {
+      background: #f8f6f0;
+      border: 1px solid var(--border-light);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+
+    .confirm-box p {
+      font-size: 1rem;
+      color: var(--text-main);
+      line-height: 1.5;
+    }
+
+    .confirm-name {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--forest-green);
+      display: block;
+      margin: 6px 0;
+    }
+
+    .warning-note {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 8px;
+    }
+
+    .reveal-tag {
+      background: linear-gradient(135deg, #fdf8ec 0%, #f7ebd2 100%);
+      border: 2px dashed var(--gold);
+      border-radius: 16px;
+      padding: 24px 18px;
+      margin: 12px 0 18px;
+      position: relative;
+    }
+
+    .reveal-label {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #8c6411;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .recipient-name {
+      font-size: 2.05rem;
+      font-weight: 900;
+      color: var(--primary-red);
+      letter-spacing: -0.01em;
+      margin: 4px 0 10px;
+    }
+
+    .budget-reminder {
+      display: inline-block;
+      background: #ffffff;
+      color: var(--forest-green);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(27, 67, 50, 0.15);
+    }
+
+    .divider {
+      height: 1px;
+      background: var(--border-light);
+      margin: 22px 0 16px;
+    }
+
+    .share-toggle {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    .share-panel {
+      display: none;
+      margin-top: 14px;
+      text-align: left;
+      background: #f8f6f0;
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border-light);
+    }
+
+    .share-panel.open {
+      display: block;
+    }
+
+    .share-panel p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      line-height: 1.4;
+    }
+
+    .link-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    .copy-chip {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.8rem;
+      color: var(--forest-green);
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s;
+    }
+
+    .copy-chip:hover {
+      border-color: var(--forest-green);
+      background: #f0f5f2;
+    }
+
+    footer {
+      position: relative;
+      z-index: 1;
+      margin-top: 18px;
+      color: rgba(255, 255, 255, 0.65);
+      font-size: 0.78rem;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="snowflakes" id="snowflakes" aria-hidden="true"></div>
+
+  <main class="card">
+    <div class="badge">🎄 Kalėdos 2026 &bull; Biudžetas 20 €</div>
+    <h1>Slaptasis Kalėdų Senelis</h1>
+    <p class="subtitle">Įvesk savo vardą žemiau ir sužinok, kam šiemet dovanosi dovaną.</p>
+
+    <!-- 1 ŽINGSNIS: Vardo įvedimas -->
+    <section id="step-lookup" class="step active">
+      <form id="lookup-form" novalidate>
+        <label for="name-input">Tavo vardas</label>
+        <input
+          type="text"
+          id="name-input"
+          placeholder="pvz., Marija, Simon, Julija..."
+          autocomplete="off"
+          required
+        />
+        <div id="error-msg" class="error-msg" role="alert"></div>
+        <button type="submit" class="btn btn-primary" id="btn-submit">Tęsti &rarr;</button>
+      </form>
+
+      <div class="divider"></div>
+      <button type="button" class="share-toggle" id="toggle-share">
+        Reikia tiesioginės nuorodos šeimos nariui?
+      </button>
+      <div class="share-panel" id="share-panel">
+        <p>Spustelėk vardą, kad nukopijuotum asmeninę nuorodą siuntimui žinute:</p>
+        <div class="link-list" id="link-list"></div>
+      </div>
+    </section>
+
+    <!-- 2 ŽINGSNIS: Patvirtinimas -->
+    <section id="step-confirm" class="step">
+      <div class="confirm-box">
+        <p>Ar tikrai esi</p>
+        <span class="confirm-name" id="confirm-person-name"></span>
+        <p class="warning-note">🤫 Nežiūrėk, jei čia ne tavo vardas!</p>
+      </div>
+      <button type="button" class="btn btn-primary" id="btn-reveal">
+        Taip, parodyti mano burtą 🎁
+      </button>
+      <button type="button" class="btn btn-secondary" id="btn-back">
+        Čia ne aš (Grįžti)
+      </button>
+    </section>
+
+    <!-- 3 ŽINGSNIS: Rezultato atskleidimas -->
+    <section id="step-reveal" class="step">
+      <p style="font-size: 0.95rem; color: var(--text-muted);">
+        Labas, <strong id="giver-display" style="color: var(--forest-green);"></strong>! Šiemet dovaną dovanosi:
+      </p>
+
+      <div class="reveal-tag">
+        <div class="reveal-label">Tavo Slaptojo Senelio burtas</div>
+        <div class="recipient-name" id="recipient-display"></div>
+        <div class="budget-reminder">💶 Maks. biudžetas: 20 €</div>
+      </div>
+
+      <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 14px;">
+        Pasidaryk ekrano nuotrauką arba užsirašyk, o tada išvalyk ekraną prieš perduodant telefoną!
+      </p>
+
+      <button type="button" class="btn btn-secondary" id="btn-reset">
+        Išvalyti ekraną / Baigti
+      </button>
+    </section>
+  </main>
+
+  <footer>
+    10 dalyvių &bull; Biudžetas 20 €
+  </footer>
+
+  <script>
+    // Slaptojo Kalėdų Senelio paskirstymai:
+    // Fiksuotos sąlygos:
+    //   - Giedrė -> Ramona
+    //   - Simon -> Giedrė
+    // Išimtys:
+    //   - Marija <-> Simon negali ištraukti vienas kito
+    //   - Martynas <-> Julija negali ištraukti vienas kito
+    // 10 unikalių gavėjų:
+    const ASSIGNMENTS = {
+      marija:          { giver: "Marija",          recipient: "Andrius" },
+      simon:           { giver: "Simon",           recipient: "Giedrė" },
+      mociutesirdele:  { giver: "Močiutė Širdelė", recipient: "Paulius" },
+      julija:          { giver: "Julija",          recipient: "Saulius" },
+      martynas:        { giver: "Martynas",        recipient: "Močiutė Širdelė" },
+      saulius:         { giver: "Saulius",         recipient: "Martynas" },
+      giedre:          { giver: "Giedrė",          recipient: "Ramona" },
+      ramona:          { giver: "Ramona",          recipient: "Simon" },
+      andrius:         { giver: "Andrius",         recipient: "Marija" },
+      paulius:         { giver: "Paulius",         recipient: "Julija" }
+    };
+
+    const stepLookup = document.getElementById("step-lookup");
+    const stepConfirm = document.getElementById("step-confirm");
+    const stepReveal = document.getElementById("step-reveal");
+
+    const lookupForm = document.getElementById("lookup-form");
+    const nameInput = document.getElementById("name-input");
+    const errorMsg = document.getElementById("error-msg");
+
+    const confirmPersonName = document.getElementById("confirm-person-name");
+    const giverDisplay = document.getElementById("giver-display");
+    const recipientDisplay = document.getElementById("recipient-display");
+
+    const btnReveal = document.getElementById("btn-reveal");
+    const btnBack = document.getElementById("btn-back");
+    const btnReset = document.getElementById("btn-reset");
+
+    const toggleShare = document.getElementById("toggle-share");
+    const sharePanel = document.getElementById("share-panel");
+    const linkList = document.getElementById("link-list");
+
+    let currentMatch = null;
+
+    function normalizeName(raw) {
+      return raw
+        .trim()
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^a-z0-9]/g, "");
+    }
+
+    function showStep(stepElement) {
+      [stepLookup, stepConfirm, stepReveal].forEach(s => s.classList.remove("active"));
+      stepElement.classList.add("active");
+    }
+
+    function findParticipant(rawInput) {
+      const key = normalizeName(rawInput);
+      return ASSIGNMENTS[key] || null;
+    }
+
+    function handleLookup(e) {
+      if (e) e.preventDefault();
+      errorMsg.textContent = "";
+
+      const raw = nameInput.value;
+      if (!raw.trim()) {
+        errorMsg.textContent = "Įvesk savo vardą, kad galėtum tęsti.";
+        return;
+      }
+
+      const match = findParticipant(raw);
+      if (!match) {
+        errorMsg.textContent = "Vardas nerastas. Bandyk: Marija, Simon, Močiutė Širdelė, Julija, Martynas, Saulius, Giedrė, Ramona, Andrius arba Paulius.";
+        return;
+      }
+
+      currentMatch = match;
+      confirmPersonName.textContent = match.giver + "?";
+      showStep(stepConfirm);
+    }
+
+    lookupForm.addEventListener("submit", handleLookup);
+
+    btnReveal.addEventListener("click", () => {
+      if (!currentMatch) return;
+      giverDisplay.textContent = currentMatch.giver;
+      recipientDisplay.textContent = "🎁 " + currentMatch.recipient;
+      showStep(stepReveal);
+    });
+
+    function resetAll() {
+      currentMatch = null;
+      nameInput.value = "";
+      errorMsg.textContent = "";
+      if (window.history && window.history.replaceState) {
+        try {
+          const cleanUrl = window.location.pathname;
+          window.history.replaceState({}, document.title, cleanUrl);
+        } catch (err) {}
+      }
+      showStep(stepLookup);
+    }
+
+    btnBack.addEventListener("click", resetAll);
+    btnReset.addEventListener("click", resetAll);
+
+    toggleShare.addEventListener("click", () => {
+      sharePanel.classList.toggle("open");
+    });
+
+    Object.values(ASSIGNMENTS).forEach(({ giver }) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "copy-chip";
+      btn.textContent = "Nuoroda: " + giver;
+      btn.addEventListener("click", () => {
+        const baseUrl = window.location.href.split("?")[0];
+        const shareUrl = `${baseUrl}?name=${encodeURIComponent(giver)}`;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(shareUrl).then(() => {
+            const original = btn.textContent;
+            btn.textContent = "Nukopijuota! ✓";
+            setTimeout(() => { btn.textContent = original; }, 1600);
+          }).catch(() => {
+            prompt("Nukopijuok šią nuorodą (" + giver + "):", shareUrl);
+          });
+        } else {
+          prompt("Nukopijuok šią nuorodą (" + giver + "):", shareUrl);
+        }
+      });
+      linkList.appendChild(btn);
+    });
+
+    (function init() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const prefilled = params.get("name");
+        if (prefilled) {
+          const match = findParticipant(prefilled);
+          if (match) {
+            currentMatch = match;
+            confirmPersonName.textContent = match.giver + "?";
+            showStep(stepConfirm);
+          }
+        }
+      } catch (err) {}
+
+      const snowContainer = document.getElementById("snowflakes");
+      const flakes = ["❄", "❅", "❆"];
+      for (let i = 0; i < 18; i++) {
+        const span = document.createElement("span");
+        span.className = "snowflake";
+        span.textContent = flakes[i % flakes.length];
+        span.style.left = Math.random() * 100 + "vw";
+        span.style.animationDuration = (8 + Math.random() * 10) + "s";
+        span.style.animationDelay = (-Math.random() * 10) + "s";
+        span.style.fontSize = (0.8 + Math.random() * 0.9) + "rem";
+        snowContainer.appendChild(span);
+      }
+    })();
+  </script>
+</body>
+</html>
